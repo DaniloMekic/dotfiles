@@ -18,7 +18,7 @@ appimage::install() {
     local bin_name="$2"
 
     if run::is_dry; then
-        log::info "[dry-run] install AppImage $url as $HOME/.local/bin/$bin_name"
+        log::dry "Install AppImage $url as $HOME/.local/bin/$bin_name"
         return
     fi
 
