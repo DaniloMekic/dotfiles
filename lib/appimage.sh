@@ -22,7 +22,14 @@ appimage::install() {
         return
     fi
 
-    net::download "$url" "$appimage_file_path"
+    # The file name contains the version, so an existing file is this exact release
+    # net::download only creates the final file after a complete download
+    if [[ -f "$appimage_file_path" ]]; then
+        log::info "AppImage already downloaded: $appimage_file_path"
+    else
+        net::download "$url" "$appimage_file_path"
+    fi
+
     chmod +x -- "$appimage_file_path"
 
     # A missing icon shouldn't stop the AppImage from being linked
