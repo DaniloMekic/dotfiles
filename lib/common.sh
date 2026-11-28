@@ -30,14 +30,14 @@ MOD_HOME="$DOTFILES_HOME/mod"
 BOOTSTRAP_LOG_DESTINATION="${BOOTSTRAP_LOG_DESTINATION:-/tmp/bootstrap.log}"
 
 # Non-empty value: print side-effecting commands instead of running them
-# See run::cmd in lib/fs.sh
+# See run::cmd in lib/run.sh
 # Usage: DRY_RUN=1 ./bootstrap -c
 DRY_RUN="${DRY_RUN:-}"
 
 # XDG Base Directory Specification
 # https://wiki.archlinux.org/title/XDG_Base_Directory
 # https://specifications.freedesktop.org/basedir/latest/
-CONFIG_HOME="$HOME/.config"
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 # Location for user-specific data (analogous to /usr/share)
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 
