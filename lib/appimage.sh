@@ -34,17 +34,40 @@ appimage::install() {
     log::info "AppImage deployed: $appimage_file_path"
 }
 
-# Install icons from an AppImage, without running the app
+# Install the icons an AppImage's desktop entries use, without running the app
+#
+# Icon names come from the Icon= keys of the AppImage's .desktop files, so only icons
+# the app actually shows in launchers are copied, not its whole icon tree.
+# Files go to $ICONS_HOME, keeping their <theme>/<size>/<context>/ layout.
+#
+# Steps:
+#   1. Extract usr/share/icons/ and the .desktop files into a temp directory
+#      The .desktop file usually sits at the AppImage root, some ship it in usr/share/applications/
+#   2. Read the Icon= names with xdg::desktop_icon_names
+#   3. Copy the matching icons with icon::install
+#
+# The AppImage must already be executable. This function doesn't change the
+# caller's file; appimage::install does chmod +x before calling it.
+# Dry run is handled by the caller, appimage::install
+#
+# Returns 1 when extraction fails, or when the AppImage has no .desktop file,
+# no Icon= key, or none of the named icons
 #
 # NOTE: --appimage-extract doesn't start the app, but it DOES run the AppImage's
 # embedded runtime as your user. It's not a passive archive read, so only use
 # this on AppImages you trust
 #
-# Usage: appimage::_install_icons <executable-appimage>
-#
 # Body in ( ... ) instead of { ... }: it runs in a subshell, so cd, shopt,
-# and the EXIT trap are local to this function. The trap fires on every
-# way out, including a set -e abort
+# and the EXIT trap are local to this function. The trap removes the temp
+# directory on every way out, including a set -e abort
+#
+# USAGE:
+# appimage::_install_icons <executable-appimage>
+#
+# EXAMPLE:
+# appimage::_install_icons "$APPIMAGES_HOME/qbittorrent-5.2.4_x86_64.AppImage"
+#   extracts qbittorrent's .desktop file, reads Icon=qbittorrent, and installs e.g.
+#   ~/.local/share/icons/hicolor/128x128/apps/qbittorrent.png
 appimage::_install_icons() (
     local appimage
     appimage="$(realpath -- "$1")" || return 1
@@ -67,6 +90,10 @@ appimage::_install_icons() (
     #   --appimage-extract [<pattern>]  Extract content from embedded filesystem image
     #                                   If pattern is passed, only extract matching files
     #   --appimage-help                 Print this help
+    #
+    #   Patterns are matched with fnmatch(3), FNM_FILE_NAME | FNM_LEADING_DIR:
+    #   * doesn't cross /, and a matching directory extracts everything below it.
+    #   A pattern without a match extracts nothing and still succeeds.
     #
     #   `--appimage-extract` writes to `./squashfs-root` in the CWD
     #   The cd is local to this subshell
