@@ -205,15 +205,37 @@ pkg::_get_cached_archive_path() {
     return 1
 }
 
-# Install icons from an Arch package, without installing the package
+# Install the icons an Arch package's desktop entries use, without installing the package
+#
+# Icon names come from the Icon= keys of the package's .desktop files, so only icons
+# the package actually shows in launchers are copied, not its whole icon tree.
+# Files go to $ICONS_HOME, keeping their <theme>/<size>/<context>/ layout.
+#
+# Steps:
+#   1. Find the package archive: a path given directly, or the package from the
+#      repositories in pacman's cache, downloading it first if needed
+#   2. Extract usr/share/icons/ and usr/share/applications/*.desktop into a temp directory
+#   3. Read the Icon= names with xdg::desktop_icon_names
+#   4. Copy the matching icons with icon::install
+#
+# Does nothing when:
+#   - the package is installed, its icons are already in /usr/share/icons
+#   - it's a dry run
+#
+# Returns 1 when the archive has no .desktop file, no Icon= key,
+# or none of the named icons
+#
+# Body in ( ... ) instead of { ... }: it runs in a subshell, so shopt and the
+# EXIT trap are local to this function. The trap removes the temp directory on
+# every way out, including a set -e abort
 #
 # USAGE:
 # pkg::_install_icons <pkg>|<archive>
 #
-# Body in ( ... ) instead of { ... }: it runs in a subshell, so shopt and the
-# EXIT trap are local to this function. The trap fires on every way out,
-# including a set -e abort
-pkg::_install_icons() {
+# EXAMPLE:
+# pkg::_install_icons qbittorrent
+# pkg::_install_icons /var/cache/pacman/pkg/qbittorrent-5.2.4-1-x86_64.pkg.tar.zst
+pkg::_install_icons() (
     local pkg="$1"
     local pkg_file
 
@@ -235,15 +257,9 @@ pkg::_install_icons() {
     local tmp
     tmp="$(mktemp -d)" || return 1
     # https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-trap
-    # Remove $tmp when this function returns, on every return path
-    # Double quotes on purpose: $tmp expands now, when the trap is set, so the trap
-    # stores the literal path and doesn't depend on $tmp still being set when it fires
-    #
-    # Single quotes inside keep the path one argument to rm, even with spaces
-    # The RETURN trap is global to the shell, so `trap - RETURN` removes it after
-    # it runs once. Otherwise it would fire on every later function return
+    # Remove $tmp when the subshell exits, on every way out
     # shellcheck disable=SC2064 # Intended: expand $tmp now, not when the trap fires
-    trap "rm -rf -- '$tmp'" EXIT
+    trap 'rm -rf -- "$tmp"' EXIT
 
     # https://man7.org/linux/man-pages/man1/tar.1.html
     # -C                                : Change to DIR before performing any operations
@@ -279,4 +295,4 @@ pkg::_install_icons() {
     }
 
     log::info "Icons installed from $pkg_file"
-}
+)
