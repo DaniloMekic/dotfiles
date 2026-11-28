@@ -33,17 +33,35 @@ cfg::link_map() {
     done
 }
 
-# Validate and link desktop entries, then refresh the database once
-# https://wiki.archlinux.org/title/Desktop_entries
+# Validate desktop entries from cfg/, link them into the user's applications
+# directory, then refresh the desktop database once
 #
-# Usage:
+# Desktop entries (.desktop files) tell launchers like fuzzel how to start an app:
+# its name, command, icon, and the file types it opens.
+# https://wiki.archlinux.org/title/Desktop_entries
+# https://specifications.freedesktop.org/desktop-entry/latest/
+#
+# Needs desktop-file-utils, which provides:
+#   desktop-file-validate               : Check a .desktop file against the specification
+#   update-desktop-database             : Rebuild the MIME type cache from MimeType= keys
+#
+# A missing desktop-file-utils is a warning, not an error: the package is installed
+# by desktop::provision, so a configs-only run (./bootstrap -c) on a fresh machine
+# would otherwise stop the whole deploy here, and later modules would never run.
+# An invalid .desktop file is still an error, since it's a bug in this repository.
+#
+# USAGE:
 # cfg::desktop_entries <path-relative-to-cfg>...
+#
+# EXAMPLE:
+# cfg::desktop_entries "qBittorrent/org.qbittorrent.qBittorrent.desktop"
+#   links it to ~/.local/share/applications/org.qbittorrent.qBittorrent.desktop
 cfg::desktop_entries() {
     local apps_dir="$DATA_HOME/applications"
 
     if ! command -v desktop-file-validate &>/dev/null; then
-        log::error "desktop-file-validate is not available; install the desktop-file-utils package"
-        return 1
+        log::warning "desktop-file-validate is not available; install the desktop-file-utils package"
+        return 0
     fi
 
     local rel src
