@@ -26,7 +26,7 @@ appimage::install() {
     chmod +x -- "$appimage_file_path"
 
     # A missing icon shouldn't stop the AppImage from being linked
-    appimage::install_icons "$appimage_file_path" \
+    appimage::_install_icons "$appimage_file_path" \
         || log::error "No icon installed from $appimage_file_path, continuing without it"
 
     fs::symlink "$appimage_file_path" "$HOME/.local/bin/$bin_name"
@@ -40,12 +40,12 @@ appimage::install() {
 # embedded runtime as your user. It's not a passive archive read, so only use
 # this on AppImages you trust
 #
-# Usage: appimage::install_icons <executable-appimage>
+# Usage: appimage::_install_icons <executable-appimage>
 #
 # Body in ( ... ) instead of { ... }: it runs in a subshell, so cd, shopt,
 # and the EXIT trap are local to this function. The trap fires on every
 # way out, including a set -e abort
-appimage::install_icons() (
+appimage::_install_icons() (
     local appimage
     appimage="$(realpath -- "$1")" || return 1
 
