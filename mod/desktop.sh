@@ -15,26 +15,28 @@ _MOD_DESKTOP_SOURCED=true
 desktop::provision() {
     log::info "Provisioning desktop"
 
-    # swaylock                          : Screen locker; see Niri/config.kdl
-    # waybar                            : Status bar; see Niri/config.kdl
     # brightnessctl                     : Read and control device brightness
     # desktop-file-utils                : Utilities for working with desktop entries
     # noto-fonts-emoji                  : Noto Color Emoji for Waybar
     # playerctl                         : For controlling MPRIS-enabled media players
+    # swaylock                          : Screen locker; see Niri/config.kdl
+    # ttf-jetbrains-mono-nerd           : JetBrainsMono Nerd Font for Ghostty
+    # waybar                            : Status bar; see Niri/config.kdl
     # wl-clipboard                      : Clipboard CLI tools for Wayland compositors
     pkg::pacman \
-        niri \
-        fuzzel \
-        mako \
-        waybar \
-        swaylock \
-        ghostty \
-        mpv \
-        noto-fonts-emoji \
-        wl-clipboard \
+        brightnessctl \
         desktop-file-utils \
+        fuzzel \
+        ghostty \
+        mako \
+        mpv \
+        niri \
+        noto-fonts-emoji \
         playerctl \
-        brightnessctl
+        swaylock \
+        ttf-jetbrains-mono-nerd \
+        waybar \
+        wl-clipboard
 
     # wlogout                           : Wayland based logout menu
     pkg::aur wlogout
