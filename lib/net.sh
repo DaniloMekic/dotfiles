@@ -12,6 +12,8 @@ _LIB_NET_SOURCED=true
 net::download() {
     local url="$1"
     local dest="${2:-"/tmp/${url##*/}"}"
+    # curl writes here first; renamed to $dest only after a complete download
+    local part="$dest.part"
 
     # https://curl.se/docs/manpage.html
     # curl options:
@@ -24,12 +26,16 @@ net::download() {
     #   --create-dirs                   : When used in conjunction with the --output option, curl creates the necessary local directory hierarchy as needed
     #   --remove-on-error               : Remove the output file if an error occurs
     #   --output                        : Write output to the given file instead of stdout
-    local curl_opts=(--disable --fail --silent --show-error --location --proto '=https' --retry 3 --create-dirs --remove-on-error --output "$dest")
+    local curl_opts=(--disable --fail --silent --show-error --location --proto '=https' --retry 3 --create-dirs --remove-on-error --output "$part")
 
     if ! curl "${curl_opts[@]}" "$url"; then
         log::error "Failed to download from $url"
         return 1
     fi
+
+    # Rename only after a complete download, so $dest never holds a partial file
+    # mv within one filesystem is atomic: $dest either doesn't exist or is complete
+    mv -f -- "$part" "$dest"
 
     log::info "Successful download from $url to $dest"
 }
