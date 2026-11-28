@@ -18,13 +18,12 @@ source "$LIB_COMMON" || {
 # Set argument to an empty string, since nounset (-u) is enabled
 OPTION="${1:-}"
 
-# Modules this machine gets, on top of base module
-# Modules themselves never check for WSL
-platform_modules=(base)
+# Modules that depend on the platform: WSL, or bare metal (host and desktop)
+# The only platform check for modules; modules themselves never check for WSL
 if platform::is_wsl; then
-    platform_modules+=(wsl)
+    platform_modules=(wsl)
 else
-    platform_modules+=(host desktop)
+    platform_modules=(host desktop)
 fi
 
 # Run <module>::provision / <module>::deploy for each module, in order
@@ -62,15 +61,14 @@ run::is_dry && log::dry "Nothing will be changed"
 case "$OPTION" in
     -u | --userland)
         pkg::sync_refresh_upgrade
-        provision "${platform_modules[@]}"
-        deploy "${platform_modules[@]}"
+        provision base "${platform_modules[@]}"
+        deploy base "${platform_modules[@]}"
         prompt_to_enable_services
         ;;
     -a | --all)
         pkg::sync_refresh_upgrade
-        platform_modules+=(nvim)
-        provision "${platform_modules[@]}"
-        deploy "${platform_modules[@]}"
+        provision base "${platform_modules[@]}" nvim
+        deploy base "${platform_modules[@]}" nvim
         prompt_to_enable_services
         ;;
     --nvim)
@@ -86,8 +84,7 @@ case "$OPTION" in
         host::deploy
         ;;
     -c | --configs)
-        platform_modules+=(nvim)
-        deploy "${platform_modules[@]}"
+        deploy base "${platform_modules[@]}" nvim
         ;;
     -h | --help)
         cat <<'EOF'
