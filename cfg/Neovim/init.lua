@@ -42,7 +42,7 @@ vim.cmd([[colorscheme kanagawa]])
 vim.lsp.enable({
     'basedpyright', -- Python
     'bashls',
-    'clangd',
+    'clangd', -- C/C++
     'cssls',
     'groovyls',
     'harper_ls', -- Grammar

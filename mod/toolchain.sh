@@ -9,15 +9,16 @@ _MOD_TOOLCHAIN_SOURCED=true
 ################################################################################
 # Language toolchains, called by other modules
 
+# C and C++ development toolchain
 toolchain::c() {
-    log::info "Installing C toolchain"
+    log::info "Installing C/C++ toolchain"
 
-    # Arch Linux official repositories
-    #   https://archlinux.org/packages/core/any/base-devel/
-    #   https://archlinux.org/packages/extra/x86_64/gdb/
-    pkg::pacman base-devel gdb
+    # base-devel                        : GCC (gcc and g++), GNU Make, binutils, pkgconf, and other build tools
+    # clang                             : LLVM-based C/C++ compiler and clangd LSP server. Pulls in clang-libs, which provides Clang's built-in headers
+    # gdb                               : GNU Debugger
+    pkg::pacman base-devel clang gdb
 
-    log::info "C toolchain installed"
+    log::info "C/C++ toolchain installed"
 }
 
 toolchain::git() {
