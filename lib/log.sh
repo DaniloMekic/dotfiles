@@ -24,11 +24,11 @@ file_path_width=20
 
 ################################################################################
 # LEVELS
-LEVEL_INFO=$(printf "%7s" "INFO")
-LEVEL_DEBUG=$(printf "%7s" "DEBUG")
-LEVEL_ERROR=$(printf "%7s" "ERROR")
-LEVEL_WARNING=$(printf "%7s" "WARNING")
-LEVEL_DRY=$(printf "%7s" "DRY")
+LEVEL_INFO=$(printf "%5s" "INFO")
+LEVEL_DEBUG=$(printf "%5s" "DEBUG")
+LEVEL_ERROR=$(printf "%5s" "ERROR")
+LEVEL_WARN=$(printf "%5s" "WARNING")
+LEVEL_DRY=$(printf "%5s" "DRY")
 
 # Print "<path of calling file relative to bootstrap><line>", left-padded or truncated to $file_path_width
 # This helper function is meant to be called only within functions defined in this file
@@ -84,9 +84,9 @@ log::error() {
     echo -e "[$(date '+%F %T')] [${caller}] $(ansi::colorize 39 41 ERROR): $1" >&2
 }
 
-log::warning() {
+log::warn() {
     local caller
     caller="$(log::_caller)"
-    echo "[$(date '+%F %T')] [${caller}] $LEVEL_WARNING: $1" >>"${log_destination}"
+    echo "[$(date '+%F %T')] [${caller}] $LEVEL_WARN: $1" >>"${log_destination}"
     echo -e "[$(date '+%F %T')] [${caller}] $(ansi::colorize 30 43 WARNING): $1" >&2
 }
