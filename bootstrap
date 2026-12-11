@@ -67,13 +67,17 @@ case "$OPTION" in
         ;;
     -a | --all)
         pkg::sync_refresh_upgrade
-        provision base "${platform_modules[@]}" nvim
-        deploy base "${platform_modules[@]}" nvim
+        provision base "${platform_modules[@]}" nvim emacs
+        deploy base "${platform_modules[@]}" nvim emacs
         prompt_to_enable_services
         ;;
     --nvim)
         nvim::provision
         nvim::deploy
+        ;;
+    --emacs)
+        emacs::provision
+        emacs::deploy
         ;;
     -d | --desktop)
         desktop::provision
@@ -84,7 +88,7 @@ case "$OPTION" in
         host::deploy
         ;;
     -c | --configs)
-        deploy base "${platform_modules[@]}" nvim
+        deploy base "${platform_modules[@]}" nvim emacs
         ;;
     -h | --help)
         cat <<'EOF'
@@ -92,6 +96,7 @@ Usage: ./bootstrap <option>
       -u, --userland      Base userland + platform (desktop & host, or WSL)
       -a, --all           Everything: userland + Neovim
       --nvim              Neovim only (packages + config)
+      --emacs             Emacs only (packages + config)
       -d, --desktop       Niri desktop only (packages + configs)
       --host              Host-specific system config only (/etc, needs sudo)
       -c, --configs       Deploy all configs, no installs

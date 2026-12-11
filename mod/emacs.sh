@@ -1,0 +1,22 @@
+################################################################################
+# Include guard
+# https://en.wikipedia.org/wiki/include_guard
+if [[ -n "${_MOD_EMACS_SOURCED:-}" ]]; then
+    return
+fi
+_MOD_EMACS_SOURCED=true
+
+################################################################################
+# Docs
+# https://wiki.archlinux.org/title/Emacs
+
+emacs::provision() {
+    log::info "Provisioning Emacs"
+
+    pkg::pacman emacs
+}
+
+emacs::deploy() {
+    log::info "Deploying Emacs config"
+    cfg::link "Emacs/init.el" "$HOME/.emacs.d/init.el"
+}
