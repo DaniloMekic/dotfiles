@@ -41,7 +41,7 @@ desktop::provision() {
     # wlogout                           : Wayland based logout menu
     pkg::aur wlogout
 
-    desktop::qbittorrent
+    desktop::_qbittorrent
 
     log::info "Desktop provisioned"
 }
@@ -68,7 +68,7 @@ desktop::deploy() {
 }
 
 # https://github.com/qbittorrent/qBittorrent
-desktop::qbittorrent() {
+desktop::_qbittorrent() {
     appimage::install \
         "https://github.com/qbittorrent/qBittorrent/releases/download/release-5.2.4/qbittorrent-5.2.4_x86_64.AppImage" \
         "qbittorrent"
