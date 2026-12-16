@@ -9,6 +9,8 @@ export EDITOR=nvim
 
 alias ls='ls --color=auto -p'
 alias grep='grep --color=auto'
+# Advertise 24-bit color to Emacs inside tmux so themes can use full palette
+alias emacs='TERM=tmux-direct emacsclient -t'
 PS1='[\u@\h \W]\$ '
 
 # Set vi editing mode
