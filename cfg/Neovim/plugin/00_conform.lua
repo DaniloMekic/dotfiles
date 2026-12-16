@@ -18,6 +18,8 @@ require('conform').setup({
         markdown = { 'rumdl' },
         ps1 = { lsp_format = 'prefer' },
         python = { 'isort', 'black' },
+        r = { lsp_format = 'prefer' }, -- REditorSupport/languageserver wraps styler internally
+        rmd = { lsp_format = 'prefer' }, -- REditorSupport/languageserver wraps styler internally
         rust = { 'rustfmt' }, -- Installed via Rustup
         sh = { 'shfmt' },
         tex = { 'latexindent' }, -- Installed via pacman, texlive-binextra package

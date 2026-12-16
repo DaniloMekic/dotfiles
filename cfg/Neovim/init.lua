@@ -52,6 +52,7 @@ vim.lsp.enable({
     'lemminx', -- XML
     'lua_ls',
     'powershell_es',
+    'r_language_server', -- R (statistics)
     'ruff', -- Python
     'rust_analyzer',
     'sqls',

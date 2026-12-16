@@ -87,22 +87,27 @@ case "$OPTION" in
         host::provision
         host::deploy
         ;;
+    --r)
+        r::provision
+        r::deploy
+        ;;
     -c | --configs)
         deploy base "${platform_modules[@]}" nvim emacs
         ;;
     -h | --help)
         cat <<'EOF'
 Usage: ./bootstrap <option>
-      -u, --userland      Base userland + platform (desktop & host, or WSL)
-      -a, --all           Everything: userland + Neovim
-      --nvim              Neovim only (packages + config)
-      --emacs             Emacs only (packages + config)
-      -d, --desktop       Niri desktop only (packages + configs)
-      --host              Host-specific system config only (/etc, needs sudo)
-      -c, --configs       Deploy all configs, no installs
+      -u, --userland        Base userland + platform (desktop & host, or WSL)
+      -a, --all             Everything: userland + Neovim
+      --nvim                Neovim only (packages + config)
+      --emacs               Emacs only (packages + config)
+      -d, --desktop         Niri desktop only (packages + configs)
+      --host                Host-specific system config only (/etc, needs sudo)
+      --r                   R (statistics)
+      -c, --configs         Deploy all configs, no installs
 
 Environment:
-      DRY_RUN=1           Print what would change, change nothing
+      DRY_RUN=1             Print what would change, change nothing
 EOF
         ;;
     *)
