@@ -9,8 +9,6 @@ export EDITOR=nvim
 
 alias ls='ls --color=auto -p'
 alias grep='grep --color=auto'
-# Advertise 24-bit color to Emacs inside tmux so themes can use full palette
-alias emacs='TERM=tmux-direct emacsclient -t'
 PS1='[\u@\h \W]\$ '
 
 # Set vi editing mode
@@ -38,6 +36,20 @@ man() {
         LESS_TERMCAP_se=$'\e[0m' \
         MANROFFOPT="-P -c" \
         command man "$@"
+}
+
+# Route `emacs -nw` through the daemon and request true color inside tmux
+emacs() {
+    if [[ ${1:-} == -nw ]]; then
+        shift
+        if [[ $TERM == tmux-256color ]]; then
+            TERM=tmux-direct emacsclient -t "$@"
+        else
+            emacsclient -t "$@"
+        fi
+    else
+        command emacs "$@"
+    fi
 }
 
 # Rust
