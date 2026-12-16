@@ -70,6 +70,7 @@ case "$OPTION" in
         provision base "${platform_modules[@]}" nvim emacs
         deploy base "${platform_modules[@]}" nvim emacs
         prompt_to_enable_services
+        emacs::enable_service
         ;;
     --nvim)
         nvim::provision
@@ -78,6 +79,7 @@ case "$OPTION" in
     --emacs)
         emacs::provision
         emacs::deploy
+        emacs::enable_service
         ;;
     -d | --desktop)
         desktop::provision

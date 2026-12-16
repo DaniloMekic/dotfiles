@@ -20,3 +20,9 @@ emacs::deploy() {
     log::info "Deploying Emacs config"
     cfg::link "Emacs/init.el" "$HOME/.emacs.d/init.el"
 }
+
+emacs::enable_service() {
+    log::info "Enabling Emacs user service"
+    run::cmd systemctl --user enable --now emacs.service
+    log::info "Emacs user service enabled"
+}
