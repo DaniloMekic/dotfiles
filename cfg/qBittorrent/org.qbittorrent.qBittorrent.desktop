@@ -2,7 +2,7 @@
 Type=Application
 Name=qBittorrent
 GenericName=BitTorrent client
-Exec=qbittorrent %U
+Exec=env SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt SSL_CERT_DIR=/etc/ssl/certs qbittorrent %U
 TryExec=qbittorrent
 Icon=qbittorrent
 Terminal=false
