@@ -3,3 +3,16 @@
 Emacs is configured to run in daemon mode as a service managed by `systemd`. See `mod/emacs.sh`.
 
 Connecting to Emacs server is routed via `emacs()` function that invokes `emacsclient` with true colors inside `tmux`. See `cfg/Bash/bashrc.sh`.
+
+## Keybindings
+
+| Sequence | Command | Action |
+| --- | --- | --- |
+| `C-x C-f` | `find-file` | Find (open) a file |
+| `C-x C-s` | `save-buffer` | Save the buffer |
+| `C-x b` | `switch-to-buffer` | Switch buffer |
+| `C-x k` | `kill-buffer` | Kill (close) a buffer |
+| `C-x C-b` | `list-buffer` | Display all open buffers |
+| `C-x C-x` | `save-buffers-kill-terminal` | Exit Emacs |
+| `ESC ESC ESC` | `keyboard-escape-quit` | Quit out of prompt, regions, prefix arguments and return to just one window |
+| `C-/` | `undo` | Undo changes |
