@@ -2,7 +2,7 @@
 
 Emacs is configured to run in daemon mode as a service managed by `systemd`. See `mod/emacs.sh`.
 
-Connecting to Emacs server is routed via `emacs()` function that invokes `emacsclient` with true colors inside `tmux`. See `cfg/Bash/bashrc.sh`.
+Connecting to Emacs server is routed via `emacs()` Bash function that invokes `emacsclient` with true colors inside `tmux`. See `cfg/Bash/bashrc.sh`.
 
 ## Keybindings
 
@@ -16,3 +16,4 @@ Connecting to Emacs server is routed via `emacs()` function that invokes `emacsc
 | `C-x C-x` | `save-buffers-kill-terminal` | Exit Emacs |
 | `ESC ESC ESC` | `keyboard-escape-quit` | Quit out of prompt, regions, prefix arguments and return to just one window |
 | `C-/` | `undo` | Undo changes |
+| `C-x d` | `dired` | Launch Dired, the directory editor |
