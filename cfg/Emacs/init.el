@@ -3,6 +3,7 @@
 ;; Enable absolute line numbering.
 (global-display-line-numbers-mode 1)
 
+;;; Packages
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
@@ -12,3 +13,33 @@
   (package-install 'catppuccin-theme :dont-select))
 
 (load-theme 'catppuccin :no-confirm)
+
+;;; Tree-sitter: languages Emacs supports itself
+(require 'treesit)
+(setopt treesit-auto-install-grammar 'always) ; or 'ask
+(setopt treesit-enabled-modes t)
+(setopt treesit-font-lock-level 4)
+
+;;; Tree-sitter: PowerShell (not built in)
+(add-to-list 'treesit-language-source-alist
+             '(powershell "https://github.com/airbus-cert/tree-sitter-powershell"))
+(unless (treesit-language-available-p 'powershell)
+  (treesit-install-language-grammar 'powershell))
+(unless (package-installed-p 'powershell-ts-mode)
+  (package-vc-install "https://github.com/dmille56/powershell-ts-mode"))
+(add-to-list 'auto-mode-alist
+              '("\\.ps[dm]?1\\'" . powershell-ts-mode))
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(package-vc-selected-packages
+   '((powershell-ts-mode :vc-backend Git :url
+			 "https://github.com/dmille56/powershell-ts-mode"))))
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )
