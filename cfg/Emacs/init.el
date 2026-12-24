@@ -22,7 +22,7 @@
 
 ;;; Tree-sitter: PowerShell (not built in)
 (add-to-list 'treesit-language-source-alist
-             '(powershell "https://github.com/airbus-cert/tree-sitter-powershell"))
+             '(powershell "https://github.com/airbus-cert/tree-sitter-powershell" "v0.24.4"))
 (unless (treesit-language-available-p 'powershell)
   (treesit-install-language-grammar 'powershell))
 (unless (package-installed-p 'powershell-ts-mode)
