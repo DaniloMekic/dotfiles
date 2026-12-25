@@ -17,3 +17,13 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `ESC ESC ESC` | `keyboard-escape-quit` | Quit out of prompt, regions, prefix arguments and return to just one window |
 | `C-/` | `undo` | Undo changes |
 | `C-x d` | `dired` | Launch Dired, the directory editor |
+
+### Window Management
+
+| Sequence | Command | Action |
+| --- | --- | --- |
+| `C-x 0` | `delete-window` | Delete active window |
+| `C-x 1` | `delete-other-windows` | Delete other windows |
+| `C-x 2` | `split-window-below` | Split window below |
+| `C-x 3` | `split-window-right` | Split window right |
+| `C-x o` | `other-window` | Switch active window |
