@@ -10,7 +10,8 @@ input {
         xkb {
             layout "us,rs,rs"
             variant ",latin,"
-            options "grp:alt_shift_toggle"
+ // Keybind disabled to remove conflict with some Emacs keybindings
+            // options "grp:alt_shift_toggle"
         }
         // Enable numlock on startup, omitting this setting disables it.
         numlock
