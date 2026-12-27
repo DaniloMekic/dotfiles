@@ -1,9 +1,19 @@
 ;;; init.el -*- lexical-binding: t; -*-
 
+;;; **************************************************
+;;; UI
+;;; **************************************************
+
 ;; Enable absolute line numbering.
 (global-display-line-numbers-mode 1)
+;; Disable tool bar, menu bar, and scroll bar
+(menu-bar-mode -1)
+(tool-bar-mode -1)
+(scroll-bar-mode -1)
 
-;;; Packages
+;;; **************************************************
+;;; PACKAGES
+;;; **************************************************
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
@@ -14,13 +24,17 @@
 
 (load-theme 'catppuccin :no-confirm)
 
-;;; Tree-sitter: languages Emacs supports itself
+;;; **************************************************
+;;; TREE-SITTER
+;;; **************************************************
+
+;; Languages Emacs supports itself
 (require 'treesit)
 (setopt treesit-auto-install-grammar 'always) ; or 'ask
 (setopt treesit-enabled-modes t)
 (setopt treesit-font-lock-level 4)
 
-;;; Tree-sitter: PowerShell (not built in)
+;;; PowerShell (not built in)
 (add-to-list 'treesit-language-source-alist
              '(powershell "https://github.com/airbus-cert/tree-sitter-powershell" "v0.24.4"))
 (unless (treesit-language-available-p 'powershell)
