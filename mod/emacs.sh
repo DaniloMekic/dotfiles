@@ -13,7 +13,7 @@ _MOD_EMACS_SOURCED=true
 emacs::provision() {
     log::info "Provisioning Emacs"
 
-    pkg::pacman emacs
+    pkg::pacman emacs-wayland
 }
 
 emacs::deploy() {
