@@ -30,3 +30,12 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `C-x 2` | `split-window-below` | Split window below |
 | `C-x 3` | `split-window-right` | Split window right |
 | `C-x o` / `M-o` | `other-window` | Switch active window |
+| `C-x 4 f` | `find-file-other-window` | Open a file in another window (also `C-x 4 C-f`) |
+| `C-x 4 b` | `switch-to-buffer-other-window` | Switch to an existing buffer in another window |
+| `C-x 4 d` | `dired-other-window` | Open a Dired directory buffer in another window |
+| `C-x 4 C-o` | `display-buffer` | Show a buffer in another window without moving focus there |
+| `C-x 4 r` | `find-file-read-only-other-window` | Open a file read-only in another window |
+| `C-x 4 c` | `clone-indirect-buffer-other-window` | Clone the current buffer into another window |
+| `C-x 4 a` | `add-change-log-entry-other-window` | Add a change log entry in another window |
+| `C-x 4 .` | `find-tag-other-window` | Jump to a tag in another window |
+| `C-x 4 0` | `kill-buffer-and-window` | Kill the current buffer and close its window |
