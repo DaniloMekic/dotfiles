@@ -10,6 +10,8 @@
 (menu-bar-mode -1)
 (tool-bar-mode -1)
 (scroll-bar-mode -1)
+;; Visualize whitespace characters (spaces, tabs, newlines, and trailing whitespace) across all buffers
+(global-whitespace-mode 1)
 
 ;;; **************************************************
 ;;; PACKAGES
