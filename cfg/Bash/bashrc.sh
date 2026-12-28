@@ -12,7 +12,7 @@ alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
 
 # Set vi editing mode
-set -o vi
+set -o emacs
 
 # Prompt
 ## Git
