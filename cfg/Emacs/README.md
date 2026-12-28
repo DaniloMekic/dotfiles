@@ -29,4 +29,4 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `C-x 1` | `delete-other-windows` | Delete other windows |
 | `C-x 2` | `split-window-below` | Split window below |
 | `C-x 3` | `split-window-right` | Split window right |
-| `C-x o` | `other-window` | Switch active window |
+| `C-x o` / `M-o` | `other-window` | Switch active window |
