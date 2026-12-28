@@ -8,6 +8,7 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 
 | Sequence | Command | Action |
 | --- | --- | --- |
+| `C-x C-c` | `save-buffers-kill-terminal` | Close Emacs |
 | `C-x C-f` | `find-file` | Find (open) a file |
 | `C-x C-s` | `save-buffer` | Save the buffer |
 | `C-x b` | `switch-to-buffer` | Switch buffer |
@@ -17,6 +18,8 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `ESC ESC ESC` | `keyboard-escape-quit` | Quit out of prompt, regions, prefix arguments and return to just one window |
 | `C-/` | `undo` | Undo changes |
 | `C-x d` | `dired` | Launch Dired, the directory editor |
+| `C-a` | `move-beginning-of-line` | Move cursor to the beginning of the current line |
+| `C-e` | `move-end-of-line` | Move cursor to the end of the current line |
 
 ### Window Management
 
