@@ -5,8 +5,14 @@
 
 (keymap-global-set "M-o" 'other-window)
 
-;; Indent first; if already indented, trigger completion-at-point
-(setq tab-always-indent 'complete)
+;; Completion
+(setq tab-always-indent 'complete             ; TAB indents, then completes
+      completions-format 'one-column          ; Vertical list
+      completions-max-height 15
+      completion-auto-select 'second-tab)     ; Second TAB jumps into the list
+
+;; Grey inline suggestions while typing, TAB accepts
+(add-hook 'prog-mode-hook #'completion-preview-mode)
 
 ;; Use spaces instead of literal tabs globally
 (setq-default indent-tabs-mode nil)
