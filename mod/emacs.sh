@@ -13,7 +13,15 @@ _MOD_EMACS_SOURCED=true
 emacs::provision() {
     log::info "Provisioning Emacs"
 
+    toolchain::git
+    toolchain::c
+    toolchain::rust
+    toolchain::tex
+
     pkg::pacman emacs-wayland
+
+    # basedpyright-bin : Python LSP server
+    pkg::aur basedpyright-bin
 }
 
 emacs::deploy() {
