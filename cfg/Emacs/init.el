@@ -1,6 +1,7 @@
 ;;; init.el -*- lexical-binding: t; -*-
 
 (keymap-global-set "M-o" 'other-window)
+(setq-default indent-tabs-mode nil) ; Use spaces instead of tabs
 
 ;; **************************************************
 ;;; UI
