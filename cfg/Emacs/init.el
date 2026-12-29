@@ -2,9 +2,9 @@
 
 (keymap-global-set "M-o" 'other-window)
 
-;;; **************************************************
+;; **************************************************
 ;;; UI
-;;; **************************************************
+;; **************************************************
 
 ;; Enable absolute line numbering.
 (global-display-line-numbers-mode 1)
@@ -15,9 +15,9 @@
 ;; Visualize whitespace characters (spaces, tabs, newlines, and trailing whitespace) across all buffers
 (global-whitespace-mode 1)
 
-;;; **************************************************
+;; **************************************************
 ;;; PACKAGES
-;;; **************************************************
+;; **************************************************
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
@@ -28,15 +28,23 @@
 
 (load-theme 'catppuccin :no-confirm)
 
-;;; **************************************************
+;; **************************************************
 ;;; TREE-SITTER
-;;; **************************************************
+;; **************************************************
+;;;; Tree-sitter Components
+;;;;; 1. The Grammar (grammar.js) written in JavaScript DSL
+;; The grammar defines the syntax rules, token patterns, operator precedence, and structural hierarchy of a specific programming language.
+;;;;; 2. The Language Parser (parser.c / .so / .dylib)
+;; The Tree-sitter CLI compiles grammar.js into an intermediate grammar.json, and then generates a self-contained parser.c file. This C code is compiled to a shared library (.so), which the editor loads. Standard Tree-sitter documentation differentiates between the grammar (grammar.js source rules) and the parser (the compiled C code), Emacs's manual, variables, and commands conflate the two into "language grammar."
+;;;;; 3. The Core Runtime (libtree-sitter)
+;;;;; 4. Queries & Host Bindings
+;; S-expression queries (.scm), pattern-matching files (such as highlights.scm or indents.scm), and language bindings, since the core runtime and compiled parsers expose a standard C ABI, where host applications in Rust, Python, Go, or Elisp interact with them through Foreign Function Interfaces (FFI).
 
 ;; Languages Emacs supports itself
-(require 'treesit)
+(require 'treesit) ; https://github.com/emacs-mirror/emacs/blob/master/lisp/treesit.el
 (setopt treesit-auto-install-grammar 'always) ; or 'ask
-(setopt treesit-enabled-modes t)
-(setopt treesit-font-lock-level 4)
+(setopt treesit-enabled-modes t) ;  Automatically remap all classic major modes (like c-mode or python-mode) to their Tree-sitter equivalents (c-ts-mode, python-ts-mode) by updating major-mode-remap-alist under the hood
+(setopt treesit-font-lock-level 4) ; Set syntax highlighting to the highest detail level (1 = minimal comments/definitions, 3 = default, 4 = highlights operators, delimiters, brackets, and punctuation)
 
 ;;; PowerShell (not built in)
 (add-to-list 'treesit-language-source-alist
