@@ -18,7 +18,8 @@ emacs::provision() {
 
 emacs::deploy() {
     log::info "Deploying Emacs config"
-    cfg::link "Emacs/init.el" "$HOME/.emacs.d/init.el"
+    cfg::link "Emacs/init.el" "$CONFIG_HOME/emacs/init.el"
+    cfg::link "Emacs/modules" "$CONFIG_HOME/emacs/modules"
 }
 
 emacs::enable_service() {
