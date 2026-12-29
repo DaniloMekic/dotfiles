@@ -14,12 +14,37 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `C-x b` | `switch-to-buffer` | Switch buffer |
 | `C-x k` | `kill-buffer` | Kill (close) a buffer |
 | `C-x C-b` | `list-buffer` | Display all open buffers |
-| `C-x C-x` | `save-buffers-kill-terminal` | Exit Emacs |
 | `ESC ESC ESC` | `keyboard-escape-quit` | Quit out of prompt, regions, prefix arguments and return to just one window |
 | `C-/` | `undo` | Undo changes |
 | `C-x d` | `dired` | Launch Dired, the directory editor |
+
+### Cursor Movement
+
+| Sequence | Command | Action |
+| --- | --- | --- |
+| `C-f` | `forward-char` | Move cursor forward one character |
+| `C-b` | `backward-char` | Move cursor backward one character |
+| `C-n` | `next-line` | Move cursor to the next line |
+| `C-p` | `previous-line` | Move cursor to the previous line |
+| `M-f` | `forward-word` | Move cursor forward one word |
+| `M-b` | `backward-word` | Move cursor backward one word |
 | `C-a` | `move-beginning-of-line` | Move cursor to the beginning of the current line |
 | `C-e` | `move-end-of-line` | Move cursor to the end of the current line |
+| `M-a` | `backward-sentence` | Move cursor to the beginning of the sentence |
+| `M-e` | `forward-sentence` | Move cursor to the end of the sentence |
+| `M-<` | `beginning-of-buffer` | Move cursor to the beginning of the buffer |
+| `M->` | `end-of-buffer` | Move cursor to the end of the buffer |
+| `M-g g` | `goto-line` | Jump to a specific line number |
+
+### Scrolling & Viewport
+
+| Sequence | Command | Action |
+| --- | --- | --- |
+| `C-v` | `scroll-up-command` | Scroll down one full screen |
+| `M-v` | `scroll-down-command` | Scroll up one full screen |
+| `C-l` | `recenter-top-bottom` | Cycle current line position between center, top, and bottom of window |
+| `C-S-v` | `View-scroll-half-page-forward` | Scroll down half a page (custom binding) |
+| `M-V` | `View-scroll-half-page-backward` | Scroll up half a page (custom binding) |
 
 ### Window Management
 
