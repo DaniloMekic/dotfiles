@@ -4,7 +4,18 @@
 (require 'init-lsp)
 
 (keymap-global-set "M-o" 'other-window)
-(setq-default indent-tabs-mode nil) ; Use spaces instead of tabs
+
+;; Indent first; if already indented, trigger completion-at-point
+(setq tab-always-indent 'complete)
+
+;; Use spaces instead of literal tabs globally
+(setq-default indent-tabs-mode nil)
+
+;; Sync terminal Emacs with system clipboard
+(use-package xclip
+  :ensure t
+  :config
+  (xclip-mode 1))
 
 ;; **************************************************
 ;;; UI
@@ -43,7 +54,6 @@
 ;;;;; 3. The Core Runtime (libtree-sitter)
 ;;;;; 4. Queries & Host Bindings
 ;; S-expression queries (.scm), pattern-matching files (such as highlights.scm or indents.scm), and language bindings, since the core runtime and compiled parsers expose a standard C ABI, where host applications in Rust, Python, Go, or Elisp interact with them through Foreign Function Interfaces (FFI).
-
 ;; Languages Emacs supports itself
 (require 'treesit) ; https://github.com/emacs-mirror/emacs/blob/master/lisp/treesit.el
 (setopt treesit-auto-install-grammar 'always) ; or 'ask
@@ -64,7 +74,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(package-selected-packages '(catppuccin-theme powershell-ts-mode))
+ '(package-selected-packages '(catppuccin-theme powershell-ts-mode xclip))
  '(package-vc-selected-packages
    '((powershell-ts-mode :vc-backend Git :url
                          "https://github.com/dmille56/powershell-ts-mode"))))
@@ -74,3 +84,4 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  )
+
