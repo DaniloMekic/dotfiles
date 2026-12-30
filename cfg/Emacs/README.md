@@ -14,7 +14,7 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `C-x b` | `switch-to-buffer` | Switch buffer |
 | `C-x k` | `kill-buffer` | Kill (close) a buffer |
 | `C-x C-b` | `list-buffer` | Display all open buffers |
-| `ESC ESC ESC` | `keyboard-escape-quit` | Quit out of prompt, regions, prefix arguments and return to just one window |
+| `ESC ESC ESC` | `keyboard-escape-quit` | Quit / abort |
 | `C-/` | `undo` | Undo changes |
 | `C-x d` | `dired` | Launch Dired, the directory editor |
 
@@ -28,7 +28,7 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `C-p` | `previous-line` | Move cursor to the previous line |
 | `M-f` | `forward-word` | Move cursor forward one word |
 | `M-b` | `backward-word` | Move cursor backward one word |
-| `C-a` | `move-beginning-of-line` | Move cursor to the beginning of the current line |
+| `C-a` | `move-beginning-of-line` | Move cursor to the beginning of the line |
 | `C-e` | `move-end-of-line` | Move cursor to the end of the current line |
 | `M-a` | `backward-sentence` | Move cursor to the beginning of the sentence |
 | `M-e` | `forward-sentence` | Move cursor to the end of the sentence |
@@ -46,6 +46,37 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `C-l` | `recenter-top-bottom` | Cycle current line position between center, top, and bottom of window |
 | `C-S-v` | `View-scroll-half-page-forward` | Scroll down half a page (custom binding) |
 | `M-V` | `View-scroll-half-page-backward` | Scroll up half a page (custom binding) |
+
+### Searching
+
+| Sequence | Command | Action |
+| --- | --- | --- |
+| `C-s` | `isearch-forward` | Search forward |
+| `C-r` | `isearch-backward` | Search backward |
+| `C-s C-s` | `isearch-repeat-forward` | Search forward for the last search text again |
+| `C-M-s` | `isearch-forward-regexp` | Search forward using a regular expression |
+| `C-M-r` | `isearch-backward-regexp` | Search backward using a regular expression |
+| `M-s .` | `isearch-forward-symbol-at-point` | Search for the symbol under the cursor |
+| `M-s o` | `occur` | List all matching lines in a separate window |
+| `C-x p g` | `project-find-regexp` | Search in all files of the project |
+| `M-%` | `query-replace` | Replace from the cursor onward, confirming each match |
+| `C-M-%` | `query-replace-regexp` | Same as `M-%`, using a regular expression |
+
+While a search is active:
+
+| Sequence | Command | Action |
+| --- | --- | --- |
+| `C-s` | `isearch-repeat-forward` | Jump to the next match |
+| `C-r` | `isearch-repeat-backward` | Jump to the previous match |
+| `RET` | `isearch-exit` | Stop searching and stay at the match |
+| `C-g` | `isearch-abort` | Cancel and return to where the search started |
+| `C-w` | `isearch-yank-word-or-char` | Add the next word at the cursor to the search text |
+| `M-e` | `isearch-edit-string` | Edit the search text |
+| `M-p` / `M-n` | `isearch-ring-retreat` / `isearch-ring-advance` | Previous / next search text from history |
+| `M-s c` | `isearch-toggle-case-fold` | Toggle case sensitivity |
+| `M-s r` | `isearch-toggle-regexp` | Toggle regular expression search |
+| `M-s o` | `isearch-occur` | List all lines matching the current search |
+| `M-%` | `isearch-query-replace` | Replace the current search text |
 
 ### Window Management
 
