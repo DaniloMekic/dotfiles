@@ -30,6 +30,12 @@
 ;;; UI
 ;; **************************************************
 
+;; Disable title bar (GUI frame), rendered via CSD (Client-Side Decoration)
+(add-to-list 'default-frame-alist '(undecorated . t))
+
+;; Font (GUI frames)
+(add-to-list 'default-frame-alist '(font . "JetBrainsMono Nerd Font-12"))
+
 ;; Enable absolute line numbering.
 (global-display-line-numbers-mode 1)
 ;; Disable tool bar, menu bar, and scroll bar
