@@ -126,7 +126,7 @@
 ;; **************************************************
 (use-package eglot
              :ensure nil
-             :hook ((c-mode c++-mode c-ts-mode c++-ts-mode python-base-mode lua-mode lua-ts-mode) . eglot-ensure)
+             :hook ((c-mode c++-mode c-ts-mode c++-ts-mode python-base-mode lua-mode lua-ts-mode sh-base-mode) . eglot-ensure)
              :bind (:map eglot-mode-map
                          ("C-c r" . eglot-rename)
                          ("C-c a" . eglot-code-actions)
