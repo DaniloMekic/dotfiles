@@ -39,6 +39,9 @@
 ;; Visualize whitespace characters (spaces, tabs, newlines, and trailing whitespace) across all buffers
 (global-whitespace-mode 1)
 
+;; Display the cursor's current horizontal column position in the mode line
+(column-number-mode 1)
+
 ;; **************************************************
 ;;; PACKAGES
 ;; **************************************************

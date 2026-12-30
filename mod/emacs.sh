@@ -20,7 +20,7 @@ emacs::provision() {
 
     pkg::pacman emacs-wayland
 
-    # basedpyright-bin : Python LSP server
+    # basedpyright-bin                  : Python LSP server
     pkg::aur basedpyright-bin
 }
 
