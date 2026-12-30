@@ -17,6 +17,9 @@
 ;; Use spaces instead of literal tabs globally
 (setq-default indent-tabs-mode nil)
 
+;; Set TAB stops at every 4 characters
+(setq-default tab-width 4)
+
 ;; Sync terminal Emacs with system clipboard
 (use-package xclip
   :ensure t
