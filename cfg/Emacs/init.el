@@ -56,12 +56,21 @@
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
-(add-to-list 'package-selected-packages 'catppuccin-theme)
-(unless (package-installed-p 'catppuccin-theme)
-  (package-refresh-contents)
-  (package-install 'catppuccin-theme :dont-select))
+;; https://github.com/protesilaos/doric-themes
+(use-package doric-themes
+  :ensure t
+  :demand t
+  :config
+  ;; These are the default values.
+  (setq doric-themes-to-toggle '(doric-light doric-dark))
+  (setq doric-themes-to-rotate doric-themes-collection)
 
-(load-theme 'catppuccin :no-confirm)
+  (doric-themes-select 'doric-dark)
+
+  :bind
+  (("<f5>" . doric-themes-toggle)
+   ("C-<f5>" . doric-themes-select)
+   ("M-<f5>" . doric-themes-rotate)))
 
 ;; **************************************************
 ;;; TREE-SITTER
@@ -104,13 +113,14 @@
 (unless (package-installed-p 'powershell-ts-mode)
   (package-vc-install "https://github.com/dmille56/powershell-ts-mode"))
 (add-to-list 'auto-mode-alist
-              '("\\.ps[dm]?1\\'" . powershell-ts-mode))
+             '("\\.ps[dm]?1\\'" . powershell-ts-mode))
+
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(package-selected-packages '(catppuccin-theme powershell-ts-mode xclip))
+ '(package-selected-packages '(doric-themes powershell-ts-mode xclip))
  '(package-vc-selected-packages
    '((powershell-ts-mode :vc-backend Git :url
                          "https://github.com/dmille56/powershell-ts-mode"))))
