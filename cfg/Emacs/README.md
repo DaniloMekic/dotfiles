@@ -35,6 +35,7 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `M-<` | `beginning-of-buffer` | Move cursor to the beginning of the buffer |
 | `M->` | `end-of-buffer` | Move cursor to the end of the buffer |
 | `M-g g` | `goto-line` | Jump to a specific line number |
+| `M-i` | `tab-to-tab-stop` | Advance cursor position to the next tab stop |
 
 ### Scrolling & Viewport
 
