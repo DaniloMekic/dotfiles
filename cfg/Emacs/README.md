@@ -6,6 +6,42 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 
 ## Keybindings
 
+### Kill (Cut), Copy & Yank (Paste)
+
+| Sequence | Command | Action |
+| --- | --- | --- |
+| `C-w` | `kill-region` | Cut the selection |
+| `M-w` | `kill-ring-save` | Copy the selection |
+| `C-y` | `yank` | Paste |
+| `M-y` | `yank-pop` | Retrieve older kill ring entries |
+| `C-k` | `kill-line` | Cut from the cursor to the end of the line |
+| `C-S-<backspace>` | `kill-whole-line` | Cut the entire line |
+| `M-d` | `kill-word` | Cut from the cursor to the end of the word |
+| `M-DEL` | `backward-kill-word` | Cut from the cursor to the beginning of the word |
+| `C-M-k` | `kill-sexp` | Cut the expression after the cursor, such as a string or a parenthesized block |
+| `M-z` | `zap-to-char` | Cut up to and including the given character |
+
+#### Selecting Text
+
+| Sequence | Command | Action |
+| --- | --- | --- |
+| `C-SPC` | `set-mark-command` | Start a selection, then move the cursor to extend it |
+| `C-x h` | `mark-whole-buffer` | Select the entire buffer |
+| `M-h` | `mark-paragraph` | Select the paragraph |
+| `C-M-SPC` | `mark-sexp` | Select the expression after the cursor |
+| `C-x C-x` | `exchange-point-and-mark` | Move the cursor to the other end of the selection |
+| `C-g` | `keyboard-quit` | Cancel the selection |
+
+#### Rectangles
+
+| Sequence | Command | Action |
+| --- | --- | --- |
+| `C-x SPC` | `rectangle-mark-mode` | Start a rectangular selection |
+| `C-x r k` | `kill-rectangle` | Cut the rectangle |
+| `C-x r M-w` | `copy-rectangle-as-kill` | Copy the rectangle |
+| `C-x r y` | `yank-rectangle` | Paste the rectangle |
+| `C-x r t` | `string-rectangle` | Replace the rectangle with text on every line |
+
 | Sequence | Command | Action |
 | --- | --- | --- |
 | `C-x C-c` | `save-buffers-kill-terminal` | Close Emacs |
