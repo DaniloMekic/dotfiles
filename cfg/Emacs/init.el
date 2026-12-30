@@ -4,11 +4,6 @@
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (load custom-file 'noerror)
 
-(add-to-list 'load-path (expand-file-name "modules" user-emacs-directory))
-(require 'init-lsp)
-
-(keymap-global-set "M-o" 'other-window)
-
 ;; Completion
 (setq tab-always-indent 'complete             ; TAB indents, then completes
       completions-format 'one-column          ; Vertical list
@@ -31,9 +26,13 @@
   (xclip-mode 1))
 
 ;; **************************************************
+;;; KEYBINDINGS
+;; **************************************************
+(keymap-global-set "M-o" 'other-window)
+
+;; **************************************************
 ;;; UI
 ;; **************************************************
-
 ;; Disable title bar (GUI frame), rendered via CSD (Client-Side Decoration)
 (add-to-list 'default-frame-alist '(undecorated . t))
 
@@ -79,7 +78,7 @@
 ;; **************************************************
 ;;; TREE-SITTER
 ;; **************************************************
-;;;; Tree-sitter Components
+;;;; Tree-sitter Components:
 ;;;;; 1. The Grammar (grammar.js) written in JavaScript DSL
 ;;;;; 2. The Language Parser (parser.c / .so / .dylib)
 ;; The Tree-sitter CLI compiles grammar.js into an intermediate grammar.json,
@@ -118,4 +117,15 @@
   (package-vc-install "https://github.com/dmille56/powershell-ts-mode"))
 (add-to-list 'auto-mode-alist
              '("\\.ps[dm]?1\\'" . powershell-ts-mode))
+
+;; **************************************************
+;;; LSP SERVERS
+;; **************************************************
+(use-package eglot
+             :ensure nil
+             :hook ((c-mode c++-mode c-ts-mode c++-ts-mode python-base-mode lua-mode lua-ts-mode) . eglot-ensure)
+             :bind (:map eglot-mode-map
+                         ("C-c r" . eglot-rename)
+                         ("C-c a" . eglot-code-actions)
+                         ("C-c f" . eglot-format)))
 
