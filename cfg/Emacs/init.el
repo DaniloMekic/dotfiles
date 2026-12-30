@@ -1,5 +1,9 @@
 ;;; init.el -*- lexical-binding: t; -*-
 
+;; Keep Custom settings written by Emacs out of init.el
+(setq custom-file (expand-file-name "custom.el" user-emacs-directory))
+(load custom-file 'noerror)
+
 (add-to-list 'load-path (expand-file-name "modules" user-emacs-directory))
 (require 'init-lsp)
 
@@ -114,20 +118,4 @@
   (package-vc-install "https://github.com/dmille56/powershell-ts-mode"))
 (add-to-list 'auto-mode-alist
              '("\\.ps[dm]?1\\'" . powershell-ts-mode))
-
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(package-selected-packages '(doric-themes powershell-ts-mode xclip))
- '(package-vc-selected-packages
-   '((powershell-ts-mode :vc-backend Git :url
-                         "https://github.com/dmille56/powershell-ts-mode"))))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
 
