@@ -38,11 +38,13 @@
 
 ;; Enable absolute line numbering.
 (global-display-line-numbers-mode 1)
+
 ;; Disable tool bar, menu bar, and scroll bar
 (menu-bar-mode -1)
 (tool-bar-mode -1)
 (scroll-bar-mode -1)
-;; Visualize whitespace characters (spaces, tabs, newlines, and trailing whitespace) across all buffers
+
+;; Visualize non-printing characters and highlight formatting issues
 (global-whitespace-mode 1)
 
 ;; Display the cursor's current horizontal column position in the mode line
@@ -66,17 +68,33 @@
 ;; **************************************************
 ;;;; Tree-sitter Components
 ;;;;; 1. The Grammar (grammar.js) written in JavaScript DSL
-;; The grammar defines the syntax rules, token patterns, operator precedence, and structural hierarchy of a specific programming language.
 ;;;;; 2. The Language Parser (parser.c / .so / .dylib)
-;; The Tree-sitter CLI compiles grammar.js into an intermediate grammar.json, and then generates a self-contained parser.c file. This C code is compiled to a shared library (.so), which the editor loads. Standard Tree-sitter documentation differentiates between the grammar (grammar.js source rules) and the parser (the compiled C code), Emacs's manual, variables, and commands conflate the two into "language grammar."
+;; The Tree-sitter CLI compiles grammar.js into an intermediate grammar.json,
+;; and then generates a self-contained parser.c file.
+;; This C code is compiled to a shared library (.so), which the editor loads.
+;; Tree-sitter documentation differentiates between the grammar and the parser.
+;; Emacs uses a different terminology from upstream Tree-sitter,
+;; conflating the concepts of grammar and parser under the single term grammar
 ;;;;; 3. The Core Runtime (libtree-sitter)
 ;;;;; 4. Queries & Host Bindings
-;; S-expression queries (.scm), pattern-matching files (such as highlights.scm or indents.scm), and language bindings, since the core runtime and compiled parsers expose a standard C ABI, where host applications in Rust, Python, Go, or Elisp interact with them through Foreign Function Interfaces (FFI).
+;; S-expression queries (.scm), pattern-matching files,
+;; such as highlights.scm or indents.scm, and language bindings,
+;; since the core runtime and compiled parsers expose a standard C ABI,
+;; where host applications in Rust, Python, Go, or Elisp
+;; interact with them through Foreign Function Interfaces (FFI).
+
 ;; Languages Emacs supports itself
-(require 'treesit) ; https://github.com/emacs-mirror/emacs/blob/master/lisp/treesit.el
+(require 'treesit)
 (setopt treesit-auto-install-grammar 'always) ; or 'ask
-(setopt treesit-enabled-modes t) ;  Automatically remap all classic major modes (like c-mode or python-mode) to their Tree-sitter equivalents (c-ts-mode, python-ts-mode) by updating major-mode-remap-alist under the hood
-(setopt treesit-font-lock-level 4) ; Set syntax highlighting to the highest detail level (1 = minimal comments/definitions, 3 = default, 4 = highlights operators, delimiters, brackets, and punctuation)
+;; Remap classic major modes to their Tree-sitter equivalents,
+;; by updating major-mode-remap-alist under the hood
+(setopt treesit-enabled-modes t)
+;; Set syntax highlighting to the highest level
+;; 1 = minimal (comments, definitions)
+;; 2 = basic (keywords, strings, data types)
+;; 3 = default (assignments, numbers, constants, and built-ins)
+;; 4 = maximum (highlights operators, delimiters, brackets, and punctuation)
+(setopt treesit-font-lock-level 4)
 
 ;;; PowerShell (not built in)
 (add-to-list 'treesit-language-source-alist
