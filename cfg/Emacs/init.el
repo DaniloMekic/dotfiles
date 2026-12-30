@@ -47,7 +47,10 @@
 (tool-bar-mode -1)
 (scroll-bar-mode -1)
 
-;; Visualize non-printing characters and highlight formatting issues
+;; Visualize non-printing characters and highlight formatting issues,
+;; except highlighting lines longer than 80 columns
+(require 'whitespace)
+(setq whitespace-style (remq 'lines whitespace-style))
 (global-whitespace-mode 1)
 
 ;; Display the cursor's current horizontal column position in the mode line
