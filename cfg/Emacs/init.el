@@ -4,20 +4,11 @@
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (load custom-file 'noerror)
 
-;; Completion
-(setq tab-always-indent 'complete             ; TAB indents, then completes
-      completions-format 'one-column          ; Vertical list
-      completions-max-height 15
-      completion-auto-select 'second-tab)     ; Second TAB jumps into the list
-
-;; Grey inline suggestions while typing, TAB accepts
-(add-hook 'prog-mode-hook #'completion-preview-mode)
-
-;; Use spaces instead of literal tabs globally
-(setq-default indent-tabs-mode nil)
-
-;; Set TAB stops at every 4 characters
-(setq-default tab-width 4)
+;; **************************************************
+;;; PACKAGES
+;; **************************************************
+(require 'package)
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
 ;; Sync terminal Emacs with system clipboard
 (use-package xclip
@@ -26,13 +17,10 @@
   (xclip-mode 1))
 
 ;; **************************************************
-;;; KEYBINDINGS
-;; **************************************************
-(keymap-global-set "M-o" 'other-window)
-
-;; **************************************************
 ;;; UI
 ;; **************************************************
+(load-theme 'modus-vivendi-tinted)
+
 ;; Disable title bar (GUI frame), rendered via CSD (Client-Side Decoration)
 (add-to-list 'default-frame-alist '(undecorated . t))
 
@@ -57,26 +45,33 @@
 (column-number-mode 1)
 
 ;; **************************************************
-;;; PACKAGES
+;;; COMPLETION
 ;; **************************************************
-(require 'package)
-(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
+(setq tab-always-indent 'complete             ; TAB indents, then completes
+      completions-format 'one-column          ; Vertical list
+      completions-max-height 15
+      completion-auto-select 'second-tab)     ; Second TAB jumps into the list
 
-;; https://github.com/protesilaos/doric-themes
-(use-package doric-themes
-  :ensure t
-  :demand t
-  :config
-  ;; These are the default values.
-  (setq doric-themes-to-toggle '(doric-light doric-dark))
-  (setq doric-themes-to-rotate doric-themes-collection)
+;; Grey inline suggestions while typing, TAB accepts
+(add-hook 'prog-mode-hook #'completion-preview-mode)
 
-  (doric-themes-select 'doric-dark)
+;; **************************************************
+;;; EDITING
+;; **************************************************
+;; Use spaces instead of literal tabs globally
+(setq-default indent-tabs-mode nil)
 
-  :bind
-  (("<f5>" . doric-themes-toggle)
-   ("C-<f5>" . doric-themes-select)
-   ("M-<f5>" . doric-themes-rotate)))
+;; Set TAB stops at every 4 characters
+(setq-default tab-width 4)
+
+;; Automatically insert matching closing delimiters,
+;; like parentheses, brackets, braces, and quotes
+(electric-pair-mode 1)
+
+;; **************************************************
+;;; KEYBINDINGS
+;; **************************************************
+(keymap-global-set "M-o" 'other-window)
 
 ;; **************************************************
 ;;; TREE-SITTER
@@ -125,10 +120,17 @@
 ;;; LSP SERVERS
 ;; **************************************************
 (use-package eglot
-             :ensure nil
-             :hook ((c-mode c++-mode c-ts-mode c++-ts-mode python-base-mode lua-mode lua-ts-mode sh-base-mode) . eglot-ensure)
-             :bind (:map eglot-mode-map
-                         ("C-c r" . eglot-rename)
-                         ("C-c a" . eglot-code-actions)
-                         ("C-c f" . eglot-format)))
-
+  :ensure nil
+  :hook ((c-mode
+          c++-mode
+          c-ts-mode
+          c++-ts-mode
+          python-base-mode
+          lua-mode
+          lua-ts-mode
+          sh-base-mode)
+         . eglot-ensure)
+  :bind (:map eglot-mode-map
+              ("C-c r" . eglot-rename)
+              ("C-c a" . eglot-code-actions)
+              ("C-c f" . eglot-format)))
