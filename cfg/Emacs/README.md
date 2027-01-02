@@ -64,6 +64,8 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `C-p` | `previous-line` | Move cursor to the previous line |
 | `M-f` | `forward-word` | Move cursor forward one word |
 | `M-b` | `backward-word` | Move cursor backward one word |
+| `C-M-f` | `forward-sexp` | Move cursor forward by s-expression |
+| `C-M-b` | `backward-sexp` | Move cursor backward by s-expression |
 | `C-e` | `move-end-of-line` | Move cursor to the end of the current line |
 | `C-a` | `move-beginning-of-line` | Move cursor to the beginning of the line |
 | `M-m` | `back-to-indentation` | Moves cursor to the first non-whitespace character on the line |
