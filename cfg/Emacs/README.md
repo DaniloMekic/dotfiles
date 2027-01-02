@@ -6,6 +6,18 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 
 ## Keybindings
 
+| Sequence | Command | Action |
+| --- | --- | --- |
+| `C-x C-c` | `save-buffers-kill-terminal` | Close Emacs |
+| `C-x C-f` | `find-file` | Find (open) a file |
+| `C-x C-s` | `save-buffer` | Save the buffer |
+| `C-x b` | `switch-to-buffer` | Switch buffer |
+| `C-x k` | `kill-buffer` | Kill (close) a buffer |
+| `C-x C-b` | `list-buffer` | Display all open buffers |
+| `ESC ESC ESC` | `keyboard-escape-quit` | Quit / abort |
+| `C-/` | `undo` | Undo changes |
+| `C-x d` | `dired` | Launch Dired, the directory editor |
+
 ### Kill (Cut), Copy & Yank (Paste)
 
 | Sequence | Command | Action |
@@ -41,18 +53,6 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `C-x r M-w` | `copy-rectangle-as-kill` | Copy the rectangle |
 | `C-x r y` | `yank-rectangle` | Paste the rectangle |
 | `C-x r t` | `string-rectangle` | Replace the rectangle with text on every line |
-
-| Sequence | Command | Action |
-| --- | --- | --- |
-| `C-x C-c` | `save-buffers-kill-terminal` | Close Emacs |
-| `C-x C-f` | `find-file` | Find (open) a file |
-| `C-x C-s` | `save-buffer` | Save the buffer |
-| `C-x b` | `switch-to-buffer` | Switch buffer |
-| `C-x k` | `kill-buffer` | Kill (close) a buffer |
-| `C-x C-b` | `list-buffer` | Display all open buffers |
-| `ESC ESC ESC` | `keyboard-escape-quit` | Quit / abort |
-| `C-/` | `undo` | Undo changes |
-| `C-x d` | `dired` | Launch Dired, the directory editor |
 
 ### Cursor Movement
 
