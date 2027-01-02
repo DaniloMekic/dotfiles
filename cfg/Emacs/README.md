@@ -64,12 +64,13 @@ Connecting to Emacs server is routed via `emacs()` Bash function that invokes `e
 | `C-p` | `previous-line` | Move cursor to the previous line |
 | `M-f` | `forward-word` | Move cursor forward one word |
 | `M-b` | `backward-word` | Move cursor backward one word |
-| `C-a` | `move-beginning-of-line` | Move cursor to the beginning of the line |
 | `C-e` | `move-end-of-line` | Move cursor to the end of the current line |
-| `M-a` | `backward-sentence` | Move cursor to the beginning of the sentence |
+| `C-a` | `move-beginning-of-line` | Move cursor to the beginning of the line |
+| `M-m` | `back-to-indentation` | Moves cursor to the first non-whitespace character on the line |
 | `M-e` | `forward-sentence` | Move cursor to the end of the sentence |
-| `M-<` | `beginning-of-buffer` | Move cursor to the beginning of the buffer |
+| `M-a` | `backward-sentence` | Move cursor to the beginning of the sentence |
 | `M->` | `end-of-buffer` | Move cursor to the end of the buffer |
+| `M-<` | `beginning-of-buffer` | Move cursor to the beginning of the buffer |
 | `M-g g` | `goto-line` | Jump to a specific line number |
 | `M-i` | `tab-to-tab-stop` | Advance cursor position to the next tab stop |
 
